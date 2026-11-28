@@ -86,6 +86,14 @@ public sealed class FalloutConfig
     public double Opacity { get; set; } = 1.0;
 
     /// <summary>
+    /// Fade almost to nothing while the mouse is over the trefoil, to get at whatever is on the
+    /// desktop behind it. Off by default, as in the other Greenlight desk toys and SystemStrip:
+    /// a trefoil that vanishes every time the pointer passes reads as one that keeps going away,
+    /// and going away already means Greenlight has. Clicks go through it either way.
+    /// </summary>
+    public bool FadeUnderMouse { get; set; }
+
+    /// <summary>
     /// How far the halo reaches, as a multiple of the ordinary reach. Low is a flat sticker;
     /// high is the symbol lighting up the wallpaper around it.
     /// </summary>
@@ -192,5 +200,6 @@ public sealed class FalloutConfig
         Glow = other.Glow;
         ShowDisc = other.ShowDisc;
         ShowWhenOff = other.ShowWhenOff;
+        FadeUnderMouse = other.FadeUnderMouse;
     }
 }

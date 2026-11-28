@@ -26,6 +26,7 @@ public sealed class FalloutWindow : Window
     private readonly FalloutCanvas _canvas;
     private readonly DispatcherTimer _frames;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private readonly HoverFade _fade = new();
 
     private TimeSpan _lastFrame;
     private TimeSpan _lastHousekeeping;
@@ -145,10 +146,21 @@ public sealed class FalloutWindow : Window
     /// </remarks>
     public void ApplyConfig()
     {
-        _canvas.Opacity = _config.Opacity;
+        ApplyOpacity();
         Scene.ShowWhenOff = _config.ShowWhenOff;
         LayOutDesktop();
     }
+
+    /// <summary>"How solid" from the tray, times however far the hover fade has got.</summary>
+    private void ApplyOpacity() => _canvas.Opacity = _config.Opacity * _fade.Value;
+
+    /// <summary>
+    /// Whether the mouse is on the trefoil itself. The window covers the whole desktop, so being
+    /// over the window means nothing; it is the trefoil's own box that has to be in the way.
+    /// </summary>
+    private bool MouseOverTrefoil() =>
+        DesktopArea.Cursor() is { } cursor
+        && Scene.Measure().Box.Contains(_area.ToScene(cursor.X, cursor.Y, RenderScaling));
 
     /// <summary>
     /// Put the window over the desktop and tell the scene how big it is. Re-run when the screen
@@ -339,6 +351,13 @@ public sealed class FalloutWindow : Window
 
             if (DesktopArea.Find(_config.Area) != _area) LayOutDesktop();
         }
+
+        // Every frame rather than on a timer of its own, as the other desk toys have: the
+        // trefoil is already redrawing sixty times a second, and one GetCursorPos is nothing beside
+        // that. Never in edit mode, where the mouse is over the trefoil precisely because it is
+        // being placed, and switching the option off mid-fade brings it straight back.
+        var fading = _config.FadeUnderMouse && !IsEditing;
+        if (_fade.Advance(fading, fading && MouseOverTrefoil(), elapsed)) ApplyOpacity();
 
         Scene.Advance(elapsed);
         _canvas.InvalidateVisual();

@@ -50,6 +50,9 @@ Everything else lives on the mascot in the notification area:
 - **Move and resize it…** — the mode above.
 - **How big**, **How much glow**, **How solid** — the ordinary sizes, and how much light it
   throws onto the wallpaper.
+- **Fades when the mouse is over it** — the trefoil all but disappears while the pointer is on it,
+  so you can see what is on the desktop behind it. Off to begin with; clicks go through either
+  way, and it never fades while you are moving it.
 - **Where it may stand** — the work area, or the whole screen including the taskbar.
 - **Dark disc behind it** — the disc the trefoil sits on. On by default: a thin glowing symbol
   laid straight over a photograph is unreadable, and the disc is what stops the wallpaper
